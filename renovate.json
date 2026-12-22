@@ -5,20 +5,35 @@
   ],
   "timezone": "Europe/Berlin",
   "schedule": [
-    "after 11am and before 10pm"
+    "after 12:00 and before 22:00"
   ],
   "labels": [
-    "dependencies"
+    "dependencies",
+    "renovate"
   ],
   "ignoreTests": false,
   "rangeStrategy": "pin",
+  "platformAutomerge": true,
   "packageRules": [
     {
+      "description": "Auto-merge patch and minor updates",
       "matchUpdateTypes": [
-        "minor",
-        "patch"
+        "patch",
+        "minor"
       ],
-      "automerge": true
+      "automerge": true,
+      "automergeType": "pr",
+      "automergeStrategy": "merge-commit"
+    },
+    {
+      "description": "Require manual approval for major updates",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "major-update"
+      ]
     },
     {
       "groupName": "github-actions",
